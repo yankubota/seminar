@@ -86,6 +86,12 @@ section.prompt{padding-block:32px;border-bottom:1px solid var(--line);scroll-mar
 .notice ul{margin:8px 0 0;padding-left:1.3em;font-size:.93rem}
 footer{margin-top:28px;color:var(--muted);font-size:.85rem;line-height:1.7}
 @media (prefers-reduced-motion:no-preference){.copy{transition:background .2s}}
+.dl-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.dl-list a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.dl-list a:hover,.dl-list a:focus-visible{border-color:var(--accent);outline:none}
+.dl-list b{font-family:var(--font-display)}
+.dl-list span{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.dl-list .tag{color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;font-size:.8rem;font-family:var(--font-display);font-weight:700}
 </style>
 </head>
 <body>
@@ -110,6 +116,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;line-height:1.7}
 </header>
 
 <nav aria-label="プロンプト一覧">
+  <a href="#files">練習用ファイル</a>
   <a href="#p1">① お願い文の型</a>
   <a href="#p2">② ミニ演習</a>
   <a href="#p3">③ ステップ1 抜き出し</a>
@@ -120,6 +127,22 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;line-height:1.7}
   <a href="#p8">困ったとき</a>
   <a href="#orders">練習用注文書</a>
 </nav>
+
+<!-- 練習用ファイルのダウンロード -->
+<section class="prompt" id="files">
+  <div class="head"><div class="num small">↓</div><div><h2>練習用ファイルのダウンロード</h2>
+  <dl class="when"><dt>使う場面</dt><dd>ハンズオンの前に、注文書PDFと管理簿Excelを手元に用意します（配布資料と同じものです）</dd><dt>保存先</dt><dd>ダウンロードしたファイルは、パソコンの「ダウンロード」フォルダに入ります</dd></dl></div></div>
+  <ul class="dl-list">
+    <li><a href="files/order-1.pdf" download="練習用_外注作業注文書_1.pdf"><b>練習用_外注作業注文書_1.pdf</b><span>ステップ1〜3で使う　<span class="tag">PDF</span></span></a></li>
+    <li><a href="files/order-2.pdf" download="練習用_外注作業注文書_2.pdf"><b>練習用_外注作業注文書_2.pdf</b><span>早く終わった人向け（作業が2つ）　<span class="tag">PDF</span></span></a></li>
+    <li><a href="files/order-3.pdf" download="練習用_外注作業注文書_3.pdf"><b>練習用_外注作業注文書_3.pdf</b><span>早く終わった人向け（納入期日なし）　<span class="tag">PDF</span></span></a></li>
+    <li><a href="files/kanribo.xlsx" download="練習用_作業依頼管理簿.xlsx"><b>練習用_作業依頼管理簿.xlsx</b><span>ステップ2で貼り付ける　<span class="tag">Excel</span></span></a></li>
+  </ul>
+  <ul class="tips">
+    <li>どのファイルも研修用の架空データです。実在の会社・人物・車両とは関係ありません。</li>
+    <li>Excelを開いたときに上に黄色い帯（保護ビュー）が出たら、「編集を有効にする」を押してから貼り付けます。</li>
+  </ul>
+</section>
 
 <!-- ① お願い文のひな形 -->
 <section class="prompt" id="p1">
@@ -156,7 +179,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;line-height:1.7}
 <!-- ③ ステップ1 -->
 <section class="prompt" id="p3">
   <div class="head"><div class="num">③</div><div><h2>ステップ1：注文書PDFから項目を抜き出す</h2>
-  <dl class="when"><dt>使う場面</dt><dd>ハンズオン本番（スライドNo.23）。新しい会話で始めます</dd><dt>使う注文書</dt><dd>練習用_外注作業注文書_1.pdf（配布資料）</dd><dt>書き換え</dt><dd>不要</dd></dl></div></div>
+  <dl class="when"><dt>使う場面</dt><dd>ハンズオン本番（スライドNo.23）。新しい会話で始めます</dd><dt>使う注文書</dt><dd><a href="files/order-1.pdf" download="練習用_外注作業注文書_1.pdf">練習用_外注作業注文書_1.pdf</a>（配布資料、または<a href="#files">ダウンロード</a>）</dd><dt>書き換え</dt><dd>不要</dd></dl></div></div>
   <p class="fill-note">先に入力欄の「＋」から「練習用_外注作業注文書_1.pdf」を添付し、このお願い文を貼り付けて送信します。PDFを添付できない・読めないと言われたときは、「お願い文＋注文書1（テキスト版）」のボタンでまとめてコピーして送ります。</p>
   <div class="box"><pre id="t3">【役割】あなたは自動車整備会社で、販売店から届く外注作業注文書を受け付ける事務担当です。
 【目的】添付した外注作業注文書の内容を、管理簿に記録するために整理したいです。
@@ -281,7 +304,7 @@ footer{margin-top:28px;color:var(--muted);font-size:.85rem;line-height:1.7}
 <!-- 練習用注文書（テキスト版） -->
 <section class="prompt mail" id="orders">
   <div class="head"><div class="num small">注</div><div><h2>練習用の注文書（テキスト版・架空）</h2>
-  <dl class="when"><dt>使うとき</dt><dd>PDFを添付できないとき、または「読めない」と言われたときに、お願い文の一番下に貼ります</dd><dt>PDF版</dt><dd>「練習用_外注作業注文書_1.pdf」〜「_3.pdf」は、研修の配布資料でお渡しします</dd></dl></div></div>
+  <dl class="when"><dt>使うとき</dt><dd>PDFを添付できないとき、または「読めない」と言われたときに、お願い文の一番下に貼ります</dd><dt>PDF版</dt><dd>「練習用_外注作業注文書_1.pdf」〜「_3.pdf」は、配布資料か<a href="#files">練習用ファイルのダウンロード</a>から開きます</dd></dl></div></div>
 
   <h3 id="o1-h">注文書1　ステップ1〜3で使う</h3>
   <div class="box"><pre id="o1">外注作業注文書（練習用）
