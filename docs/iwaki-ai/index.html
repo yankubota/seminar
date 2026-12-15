@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 研修参加者向けの限定配布ページ。検索エンジンに載せない -->
+<meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light dark}body{margin:0;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>経営指導員のための生成AI実践研修 DAY1 プロンプト集</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* Layout: 宇都宮SNSセミナー版・Copilot研修版と同じ1列構成。
+   各プロンプトは「使う場面 → 書き換え → 本文 → コピー」の順で、スマホでも上から押していけば済む。
+   配色は研修スライド（クリーム地・ティール・黄色の強調）に合わせる */
+:root{
+  --bg:#fbf7ec; --surface:#ffffff; --fg:#23262a; --muted:#666b70;
+  --line:#e6dfcf; --accent:#167a80; --accent-soft:#e2f1f0; --ink:#1f3a5f; --ink-soft:#e7edf5;
+  --fill-mark:#fff0b3; --fill-mark-fg:#6b4a00; --warn-soft:#fdf0e2; --warn:#b05a00;
+  --font-display:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --font-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;
+  --font-prompt:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#171a1b; --surface:#202426; --fg:#eef0ef; --muted:#a3a9ab; --line:#363c3e;
+  --accent:#4fc1c4; --accent-soft:#1d3335; --ink:#b9cdea; --ink-soft:#243247;
+  --fill-mark:#4a3a08; --fill-mark-fg:#ffe08a; --warn-soft:#3a2a18; --warn:#ffb466; color-scheme:dark } }
+
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.35;margin:0}
+h1{font-size:1.6rem;font-weight:900;color:var(--ink)}
+h2{font-size:1.2rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+
+header{padding-block:28px 20px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.8rem;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.sub{color:var(--muted);margin-top:8px;font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.step b{display:block;font-family:var(--font-display);color:var(--accent);font-size:.8rem;letter-spacing:.06em}
+.step span{font-size:.92rem}
+@media (max-width:520px){.steps{grid-template-columns:repeat(2,1fr)}}
+
+.warn{margin-top:16px;background:var(--warn-soft);border-left:4px solid var(--warn);padding:10px 14px;border-radius:0 8px 8px 0;font-size:.93rem}
+.warn b{color:var(--warn)}
+
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:14px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav a{text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.84rem;font-family:var(--font-display);font-weight:700}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
+
+.part{margin-top:36px;padding:8px 14px;background:var(--accent);color:#fff;border-radius:8px;font-family:var(--font-display);font-weight:700;font-size:.95rem}
+.part small{font-weight:500;opacity:.9;margin-left:8px}
+
+section.prompt{padding-block:28px;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.head{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--font-display);font-weight:900;display:grid;place-items:center;font-size:1.1rem}
+.when{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.93rem}
+.when dt{color:var(--muted);white-space:nowrap}
+.when dd{margin:0;min-width:0}
+
+.fill-note{margin-top:14px;background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:.93rem}
+.fill-note mark{background:var(--fill-mark);color:var(--fill-mark-fg);padding:0 4px;border-radius:3px}
+
+.box{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:14px}
+.box pre{margin:0;padding:18px 16px 16px;font-family:var(--font-prompt);font-size:.95rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.box pre mark{background:var(--fill-mark);color:var(--fill-mark-fg);padding:0 3px;border-radius:3px;font-weight:700}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--bg);border-radius:0 0 10px 10px}
+.bar small{color:var(--muted);font-size:.82rem}
+.copy{font:inherit;font-family:var(--font-display);font-weight:700;font-size:.95rem;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:10px 18px;cursor:pointer;min-width:140px}
+.copy:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.copy.done{background:var(--ink)}
+.tips{margin-top:14px;font-size:.9rem;color:var(--muted)}
+.tips li{margin-left:1.2em}
+
+.notice{margin-top:32px;background:var(--ink-soft);border-radius:12px;padding:18px 20px}
+.notice h2{color:var(--ink);font-size:1.05rem}
+.notice ul{margin:8px 0 0;padding-left:1.3em;font-size:.93rem}
+footer{margin-top:28px;color:var(--muted);font-size:.85rem;line-height:1.7}
+@media (prefers-reduced-motion:no-preference){.copy{transition:background .2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">いわき商工会議所　経営指導員研修会「生成AI実践研修」DAY1</p>
+  <h1>経営指導員のための<br>生成AI実践研修 プロンプト集</h1>
+  <p class="sub">2026年12月15日（火）13:00〜17:15　講師：久保田 善博（株式会社Banso）</p>
+  <div class="steps">
+    <div class="step"><b>STEP 1</b><span>このページで「コピー」を押す</span></div>
+    <div class="step"><b>STEP 2</b><span>生成AIの入力欄に貼り付ける</span></div>
+    <div class="step"><b>STEP 3</b><span>黄色の【ここに記入】を書き換える</span></div>
+    <div class="step"><b>STEP 4</b><span>送信する。空欄があればAIが質問します</span></div>
+  </div>
+  <p class="warn"><b>演習はダミーデータで。</b>実在の会員事業者の名前・決算数値・相談内容、職員や相談者の個人情報は入力しないでください。例文の事業者はすべて架空です。</p>
+</header>
+
+<nav aria-label="プロンプト一覧">
+  <a href="#p0">⓪ 操作体験</a>
+  <a href="#p1">① 狙い目業務</a>
+  <a href="#p2">② 現象・原因・課題</a>
+  <a href="#p3">③ 4要素で指示</a>
+  <a href="#p4">④ 一言修正・多角検討</a>
+  <a href="#p5">⑤ 計画書ヒアリング</a>
+  <a href="#p6">⑥ マニュアル化</a>
+  <a href="#p7">⑦ プロジェクト</a>
+  <a href="#p8">⑧ Muse</a>
+  <a href="#p9">⑨ AIポリシー</a>
+</nav>
+
+<p class="part">第1回 13:00〜14:00<small>トレンドと事例</small></p>
+
+<!-- ⓪ -->
+<section class="prompt" id="p0">
+  <div class="head"><div class="num">⓪</div><div><h2>操作体験：補助金相談の「事前質問リスト」を作る</h2>
+  <dl class="when"><dt>使う場面</dt><dd>事例紹介のあと。コピー → 貼り付け → 送信の練習と、生成AIが動くかの確認</dd><dt>書き換え</dt><dd>不要。そのまま送信してください</dd></dl></div></div>
+  <div class="box"><pre id="t0">あなたは商工会議所で小規模事業者の補助金申請を支援する、経験豊富な経営指導員です。
+次の事業者が、来週「小規模事業者持続化補助金」の相談に来ます。面談の前にメールで送る「事前質問リスト」を作ってください。
+
+【背景】（架空の事業者です）
+・業種：市内で海鮮定食を出す飲食店（従業員5名、創業12年）
+・相談内容：観光客向けにテイクアウト商品を開発し、チラシとホームページで知らせたい
+・経営者は計画書を書くのが初めてで、何から準備すればよいか分からない
+
+【制約】
+・質問は10問以内。経営者が10分で答えられる言葉にする
+・専門用語を使わない（使う場合は短い説明を添える）
+・計画書のどの項目に使う質問かを添える
+・補助率・補助上限・締切などの制度の数字は書かない（最新の公募要領で確認するため）
+
+【出力形式】
+表（No.／質問／計画書のどこに使うか）で出力し、最後に「面談当日に持ってきてほしいもの」を3つ挙げてください。</pre>
+  <div class="bar"><small>役割・背景・制約・出力形式の4つがそろった「指示の型」です</small><button class="copy" data-for="t0">コピー</button></div></div>
+</section>
+
+<p class="part">第1回 14:00〜15:00<small>ディスカッション：業務での課題（ワークシート）</small></p>
+
+<!-- ① -->
+<section class="prompt" id="p1">
+  <div class="head"><div class="num">①</div><div><h2>AIに任せる「狙い目業務」を選ぶ</h2>
+  <dl class="when"><dt>使う場面</dt><dd>ワークシートに書く業務を選ぶとき。新しいチャットで使います</dd><dt>書き換え</dt><dd>【担当業務】に、ふだんの仕事を思いつくまま箇条書きで</dd><dt>出力</dt><dd>頻度・負荷・型の有無で評価した表と、狙い目の上位3つ</dd></dl></div></div>
+  <p class="fill-note">書き換えるのは<mark>【ここに記入】</mark>の部分だけです。業務名だけで構いません。事業者名や相談内容は書かないでください。</p>
+  <div class="box"><pre id="t1">あなたは商工会議所の業務改善を支援するコンサルタントです。
+私（経営指導員）の担当業務から、生成AIに手伝わせると効果が大きい「狙い目業務」を選んでください。
+
+【担当業務】（思いつくまま箇条書き）
+<mark>【ここに記入】</mark>
+（例：持続化補助金の計画書の添削／記帳指導／融資の相談対応／セミナーの案内文作成／巡回訪問の報告書作成）
+
+【評価の観点】
+・頻度：月に何回あるか（高・中・低）
+・負荷：1回あたりの時間や、精神的な負担（大・中・小）
+・型の有無：様式・手順・過去の見本があるか（あり・一部・なし）
+・AIで手伝えそうなこと：下書き、要約、チェック、質問リスト化など具体的に
+
+【制約】
+・頻度が高く、負荷が大きく、型がある業務ほど上位にする
+・最終判断（採択見込みの判断、融資の可否、事業者への助言の結論）はAIに任せない前提で考える
+・情報が足りない業務は、仮定を置いて「仮定」と明記する
+
+【出力形式】
+1. 表（業務名／頻度／負荷／型の有無／AIで手伝えそうなこと）
+2. 狙い目業務の上位3つと、その理由（各2行）
+3. 1位の業務について、ワークシートに書く「現象」の候補を3つ</pre>
+  <div class="bar"><small>上位の業務をワークシート「現象原因課題分析図」に書きます</small><button class="copy" data-for="t1">コピー</button></div></div>
+</section>
+
+<!-- ② -->
+<section class="prompt" id="p2">
+  <div class="head"><div class="num">②</div><div><h2>現象・原因・課題を整理する（分析図の下書き）</h2>
+  <dl class="when"><dt>使う場面</dt><dd>グループで出した「現象」を、原因と課題に分けて深掘りするとき。①と同じチャットでも、新しいチャットでも使えます</dd><dt>書き換え</dt><dd>【業務】と【現象】の2か所</dd><dt>出力</dt><dd>ワークシートと同じ「現象 → 原因 → 課題 → 解決策」の順</dd></dl></div></div>
+  <div class="box"><pre id="t2">あなたは業務分析が得意なファシリテーターです。
+次の業務で起きている「現象」について、原因と課題を整理し、現象原因課題分析図の下書きを作ってください。
+
+【業務】<mark>【ここに記入】</mark>
+（例：小規模事業者持続化補助金の申請支援）
+
+【現象】（困っていること・起きていること）
+<mark>【ここに記入】</mark>
+（例：申請の締切前に相談が集中し、指導員の残業が増える）
+
+【進め方】
+1. 「なぜ起きるのか」を3段階まで掘り下げる（なぜ → なぜ → なぜ）
+2. 原因を「事業者側」「会議所側（体制・手順）」「情報・道具」の3つに分ける
+3. 原因の中から、手を打てば効果が大きい「課題」を2つに絞る
+4. 課題ごとに、解決策の案を「AIを使う案」と「AIを使わない案」で1つずつ出す
+
+【制約】
+・推測で書いた部分は「（仮説）」と付ける
+・解決策は、会議所の職員が3か月以内に試せる規模にする
+
+【出力形式】
+現象／原因（なぜ1〜3）／課題／解決策の案、の順に見出しを付けて箇条書き。最後に、グループで話し合うとよい問いを2つ。</pre>
+  <div class="bar"><small>出力はそのまま使わず、グループの意見と比べて付せんに書き写します</small><button class="copy" data-for="t2">コピー</button></div></div>
+  <ul class="tips">
+    <li>AIの答えは「たたき台」です。現場の実感と違うところこそ、ディスカッションの材料になります。</li>
+    <li>深掘りが浅いと感じたら「原因をもっと会議所の体制の視点で掘り下げて」と送ってください。</li>
+  </ul>
+</section>
+
+<p class="part">第2回 15:15〜16:00<small>プロンプト（指示の4要素・一言修正）</small></p>
+
+<!-- ③ -->
+<section class="prompt" id="p3">
+  <div class="head"><div class="num">③</div><div><h2>指示の4要素で書く：経営計画書の下書き支援</h2>
+  <dl class="when"><dt>使う場面</dt><dd>「指示の4要素（役割・背景・制約・出力形式）」の演習。新しいチャットで使います</dd><dt>書き換え</dt><dd>背景の架空事業者を、自分が考えた架空の事業者に変えてもOK（実在の事業者は不可）</dd><dt>出力</dt><dd>計画書の項目ごとの下書きと、事業者に確認すべき点</dd></dl></div></div>
+  <div class="box"><pre id="t3">【役割】
+あなたは、小規模事業者持続化補助金の審査の観点を理解している経営指導員です。
+
+【背景】（架空の事業者です）
+・事業者：<mark>【ここに記入】</mark>
+（例：市内の和菓子店。家族経営で従業員3名。看板商品は季節の上生菓子。来店客の高齢化で売上が5年で2割減少）
+・取り組みたいこと：<mark>【ここに記入】</mark>
+（例：若い世代向けの日持ちする焼き菓子を開発し、ネット通販とSNSで販路を広げる）
+
+【制約】
+・公募要領の経営計画書の項目に沿う（例：企業概要／顧客ニーズと市場の動向／自社や商品・サービスの強み／経営方針・目標と今後のプラン）。項目名は最新の公募要領で確認する前提とする
+・事実が分からない部分は作らず、【要確認：〇〇】と書く
+・数字は架空の例であることが分かるように書く
+・審査員が読みやすいよう、1項目300字程度
+
+【出力形式】
+1. 項目ごとの下書き（見出し付き）
+2. 事業者に確認すべき質問（5つ）
+3. 審査の観点から弱いと思われる点（3つ）</pre>
+  <div class="bar"><small>【要確認】の箇所が、面談で事業者に聞くポイントです</small><button class="copy" data-for="t3">コピー</button></div></div>
+</section>
+
+<!-- ④ -->
+<section class="prompt" id="p4">
+  <div class="head"><div class="num">④</div><div><h2>一言修正と「仮想専門家チーム」で磨く</h2>
+  <dl class="when"><dt>使う場面</dt><dd>③の結果が出たあと、同じチャットで続けて送ります</dd><dt>書き換え</dt><dd>不要。一言修正は下の例から選んで送ってもOK</dd><dt>出力</dt><dd>3つの立場からの指摘と、反映後の改善版</dd></dl></div></div>
+  <div class="box"><pre id="t4">いま作った下書きを、次の3人の仮想専門家チームで検討してください。
+
+・審査員：補助金の審査経験が長く、計画の具体性と実現可能性を厳しく見る
+・事業者：現場の負担や本音を代弁し、「本当にやれるか」を問う
+・指導員：事業者の自走と、会議所としての支援方針の両方を考える
+
+【進め方】
+1. 3人がそれぞれ、良い点を1つ、改善点を2つ述べる
+2. 意見が対立した点があれば、どちらを優先すべきか理由を添えて整理する
+3. 指摘を反映した改善版を出す
+
+【出力形式】
+立場ごとの見出し → 対立点の整理 → 改善版（変更した箇所に【修正】と付ける）</pre>
+  <div class="bar"><small>同じチャットで使います。単独で使うときは、末尾に下書き本文を貼ってください</small><button class="copy" data-for="t4">コピー</button></div></div>
+  <ul class="tips">
+    <li>一言修正の例：「長すぎるので各項目200字に」「硬すぎるので事業者向けにやさしく」「審査員の立場で、引っかかる点を指摘して」</li>
+    <li>一発で合格を求めず、一言ずつ直していくのがコツです。</li>
+  </ul>
+</section>
+
+<!-- ⑤ -->
+<section class="prompt" id="p5">
+  <div class="head"><div class="num">⑤</div><div><h2>経営革新計画・事業継続力強化計画のヒアリングシートを作る</h2>
+  <dl class="when"><dt>使う場面</dt><dd>計画作成支援の「最初の面談」を効率化したいとき。新しいチャットで使います</dd><dt>書き換え</dt><dd>【計画の種類】と【事業者の業種】</dd><dt>出力</dt><dd>面談で使えるヒアリングシート（表）</dd></dl></div></div>
+  <div class="box"><pre id="t5">あなたは中小企業の計画策定を支援する経営指導員です。
+次の計画の作成支援で、最初の面談に使う「ヒアリングシート」を作ってください。
+
+【計画の種類】<mark>【ここに記入】</mark>
+（例：経営革新計画／事業継続力強化計画）
+【事業者の業種】<mark>【ここに記入】</mark>
+（例：従業員20名の金属加工業。架空の事業者として考える）
+
+【制約】
+・計画書の様式の項目に対応させる。項目名は最新の手引き・様式で確認する前提とし、不確かな場合は「要確認」と書く
+・事業継続力強化計画の場合は、想定する災害（地震・水害など）、ヒト・モノ・カネ・情報への影響、初動対応、平時の訓練を必ず含める
+・質問は経営者が答えやすい言葉にし、1項目2〜3問まで
+・事業者に事前に用意してもらう資料を明示する
+
+【出力形式】
+表（計画の項目／質問／記入欄（空欄）／事前に用意する資料）。最後に、面談の進め方（60分の時間配分）を箇条書きで。</pre>
+  <div class="bar"><small>出力を表計算ソフトに貼れば、そのまま面談シートになります</small><button class="copy" data-for="t5">コピー</button></div></div>
+</section>
+
+<!-- ⑥ -->
+<section class="prompt" id="p6">
+  <div class="head"><div class="num">⑥</div><div><h2>属人業務をマニュアル化する（引き継ぎ資料）</h2>
+  <dl class="when"><dt>使う場面</dt><dd>年度末の異動・引き継ぎに向けて、自分だけが知っている手順を文書にしたいとき</dd><dt>書き換え</dt><dd>【業務名】と【手順のメモ】。メモは箇条書きの走り書きで構いません</dd><dt>出力</dt><dd>手順書の形にしたマニュアルと、抜けている情報の質問</dd></dl></div></div>
+  <div class="box"><pre id="t6">あなたは業務マニュアルの作成が得意な、商工会議所の総務担当者です。
+次の手順メモをもとに、後任者が一人で進められる引き継ぎマニュアルを作ってください。
+
+【業務名】<mark>【ここに記入】</mark>
+（例：記帳継続指導の年間スケジュール管理）
+
+【手順のメモ】（走り書きでOK）
+<mark>【ここに記入】</mark>
+（例：4月に対象者リスト更新→案内文送付→5月から月1回訪問→12月に決算前の確認→2月に申告相談会の準備）
+
+【制約】
+・固有の事業者名、職員名、パスワードは書かない（必要な箇所は「〇〇」とする）
+・メモにない手順を推測で足した場合は「（推測・要確認）」と付ける
+・判断が必要な場面は「誰に相談するか」の欄を設ける
+
+【出力形式】
+1. 業務の目的と全体の流れ（時期ごとの表）
+2. 手順（番号付き。各手順に「使う様式・システム」「注意点」を添える）
+3. よくあるつまずきと対処（3つ）
+4. 後任者のために、私に確認したほうがよい質問（5つ）</pre>
+  <div class="bar"><small>4の質問に答えて送り返すと、マニュアルの精度が上がります</small><button class="copy" data-for="t6">コピー</button></div></div>
+</section>
+
+<p class="part">第2回 16:00〜16:40<small>プロジェクト機能とAIエージェント</small></p>
+
+<!-- ⑦ -->
+<section class="prompt" id="p7">
+  <div class="head"><div class="num">⑦</div><div><h2>「プロジェクト」に置く指示文（カスタム指示）</h2>
+  <dl class="when"><dt>使う場面</dt><dd>毎回ゼロから説明しないために、業務ごとの「部屋」を作るとき。ChatGPTのプロジェクト、Claudeのプロジェクト、GeminiのGemなどの「指示」欄に貼ります</dd><dt>書き換え</dt><dd>【部屋の目的】と【いつもの進め方】</dd></dl></div></div>
+  <div class="box"><pre id="t7"># この部屋の役割
+あなたは、<mark>【ここに記入】</mark>を支援するアシスタントです。
+（例：小規模事業者持続化補助金の経営計画書づくり）
+利用者は商工会議所の経営指導員です。
+
+# いつもの進め方
+<mark>【ここに記入】</mark>
+（例：1. 事業者の情報が足りなければ、まず質問を最大5つ返す　2. 計画書の項目ごとに下書きする　3. 最後に審査の観点で弱い点を3つ挙げる）
+
+# 守ること
+・事実が分からない部分は作らず【要確認】と書く
+・補助率、上限額、締切などの制度の数字は、添付した公募要領の記載だけを使う。記載がなければ「公募要領で確認」と書く
+・最終的な判断（申請の可否、採択の見込み）はしない。判断材料を整理するまでにとどめる
+・個人情報が入力されたら、使わずに削除を促す
+
+# 出力のルール
+・見出しと箇条書きで、1回の回答は画面2枚以内
+・事業者に渡す文章は、専門用語を使わずやさしく書く</pre>
+  <div class="bar"><small>あわせて、公募要領や様式（公開資料）をプロジェクトに添付します</small><button class="copy" data-for="t7">コピー</button></div></div>
+  <ul class="tips">
+    <li>ワークシートで選んだ業務なら、どんな指示文と資料を部屋に置くかを1分で考えてみましょう。DAY2の試作候補になります。</li>
+  </ul>
+</section>
+
+<!-- ⑧ -->
+<section class="prompt" id="p8">
+  <div class="head"><div class="num">⑧</div><div><h2>AIエージェント「Muse」に頼む最初の仕事</h2>
+  <dl class="when"><dt>使う場面</dt><dd>Museのセットアップ（STEP 1〜3）が終わったあと。スライドのSTEP 4で使います</dd><dt>書き換え</dt><dd>不要。3つのうち1つを選んで送ります</dd></dl></div></div>
+  <p class="fill-note">Museは当所のルールで認められた範囲で使ってください。メールやカレンダーなど外部サービスとの連携は、講師の案内があるまで行わないでください。</p>
+  <div class="box"><pre id="t8a">【整理する】
+私は商工会議所の経営指導員です。今週やることを次に書きます。優先順位を付けて、1日ごとの計画にしてください。
+・持続化補助金の相談2件（計画書の添削）
+・巡回訪問の報告書3件
+・来月のセミナーの案内文づくり
+・記帳指導の訪問1件
+・月次の事業報告の取りまとめ</pre>
+  <div class="bar"><small>整理する</small><button class="copy" data-for="t8a">コピー</button></div></div>
+  <div class="box"><pre id="t8b">【調べる】
+中小企業の「生成AIの利用ルール（ガイドライン）」づくりについて、公的機関が公開している資料を調べて、要点を5つにまとめてください。
+それぞれに出典（発行元と資料名、URL）を付けてください。出典が確認できない内容は書かないでください。</pre>
+  <div class="bar"><small>調べる</small><button class="copy" data-for="t8b">コピー</button></div></div>
+  <div class="box"><pre id="t8c">【下書きする】
+会員事業者に向けて、「生成AI活用セミナー」の案内メールを下書きしてください。
+・対象：従業員20名以下の事業者
+・内容：生成AIで日々の事務作業を減らす方法（90分、参加無料）
+・日時・会場・申込方法は【〇〇】のまま残す
+・ていねいだが、読みやすく200字以内</pre>
+  <div class="bar"><small>下書きする</small><button class="copy" data-for="t8c">コピー</button></div></div>
+</section>
+
+<p class="part">第2回 16:40〜17:15<small>AIポリシー・ガイドライン</small></p>
+
+<!-- ⑨ -->
+<section class="prompt" id="p9">
+  <div class="head"><div class="num">⑨</div><div><h2>当所の「生成AI利用ガイドライン（案）」のたたき台を作る</h2>
+  <dl class="when"><dt>使う場面</dt><dd>ガイドラインに書く項目を考えるとき。会員事業者への助言の練習にもなります</dd><dt>書き換え</dt><dd>【使っているツール】と【気になっていること】</dd><dt>出力</dt><dd>5つの項目に沿ったガイドラインのたたき台</dd></dl></div></div>
+  <div class="box"><pre id="t9">あなたは、中小企業や支援機関の情報セキュリティとAI活用に詳しいアドバイザーです。
+商工会議所が、職員向けの「生成AI利用ガイドライン（案）」を作ります。たたき台を作ってください。
+
+【前提】
+・使っている、または使いたいツール：<mark>【ここに記入】</mark>
+（例：ChatGPT、Gemini、Microsoft Copilot）
+・気になっていること：<mark>【ここに記入】</mark>
+（例：会員の相談内容を入力してしまわないか。AIの誤りをそのまま会員に伝えてしまわないか）
+
+【必ず含める項目】
+1. 使ってよいツールと、使い方の区分（そのまま使ってよい／条件付き／使わない）
+2. 入力してはいけない情報（個人情報、会員の未公開の経営情報、パスワード等）
+3. 出力の確認責任（制度の数字・法令・固有名詞は原典で確認する）
+4. 外部に出すときのルール（会員への提供物、広報物）
+5. 困ったときの相談窓口と、ルールの見直し時期
+
+【制約】
+・A4で2枚程度。職員が1分で読める「要点10か条」を冒頭に置く
+・国や公的機関のガイドラインを参考にする場合は、資料名を挙げ「最新版を確認」と添える
+・禁止ばかりにせず、「こう使えば安全」という使い方の例を各項目に1つ入れる
+
+【出力形式】
+要点10か条 → 項目1〜5の本文 → 運用開始までのToDo（5つ）</pre>
+  <div class="bar"><small>DAY2までに、当所版のガイドライン（案）として仕上げていきます</small><button class="copy" data-for="t9">コピー</button></div></div>
+</section>
+
+<div class="notice">
+  <h2>生成AIに入力してはいけない情報</h2>
+  <ul>
+    <li>会員事業者・相談者・職員の氏名、住所、電話番号、メールアドレスなどの個人情報</li>
+    <li>会員事業者の決算数値、取引先、相談内容など、公開されていない経営情報</li>
+    <li>会議所の内部資料、パスワード、口座番号</li>
+  </ul>
+  <p style="margin-top:8px;font-size:.9rem">無料版や設定によっては、入力した内容がAIの学習に使われる場合があります。演習は架空の事業者で行い、実務で使うときは当所のルールに従ってください。補助率・上限額・締切・法令などの数字は、AIの回答をそのまま使わず、必ず公募要領や公式サイトで確認してください。</p>
+</div>
+
+<footer>
+  <p>このプロンプト集は、本研修の受講者の方が業務のために自由にお使いいただけます。ChatGPT、Gemini、Microsoft Copilot、Claudeなど、ほかの生成AIにもそのまま貼り付けて使えます。</p>
+  <p>作成：株式会社Banso 久保田 善博</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  // コピー：mark要素を含めたテキストをそのまま取得。失敗時は範囲選択にフォールバック
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = document.getElementById(btn.dataset.for);
+      if(!pre){ return; } // 対象のプロンプトが見つからない場合は何もしない
+      var text = pre.textContent;
+      var done = function(){ btn.textContent='コピーしました'; btn.classList.add('done');
+        setTimeout(function(){ btn.textContent='コピー'; btn.classList.remove('done'); }, 2000); };
+      var fallback = function(){
+        try{ var r=document.createRange(); r.selectNodeContents(pre); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          var ok=document.execCommand && document.execCommand('copy'); if(ok){done();} else {btn.textContent='文字を選択しました。長押しでコピー';}
+        }catch(e){ btn.textContent='長押しでコピーしてください'; }
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
